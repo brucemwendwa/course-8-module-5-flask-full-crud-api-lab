@@ -20,6 +20,64 @@ You’ll simulate database-like behavior with in-memory Python class objects and
 
 This lab reinforces essential backend development skills including route design, data mutation, error handling, and RESTful conventions.
 
+## API Routes
+
+The Flask app exposes a small event management API backed by an in-memory list of `Event` objects.
+
+| Method | Route | Purpose | Success Status |
+| --- | --- | --- | --- |
+| `GET` | `/` | Return a JSON welcome message | `200 OK` |
+| `GET` | `/events` | Return all events as a JSON array | `200 OK` |
+| `POST` | `/events` | Create a new event from a JSON `title` | `201 Created` |
+| `PATCH` | `/events/<id>` | Update an existing event title | `200 OK` |
+| `DELETE` | `/events/<id>` | Remove an event | `204 No Content` |
+
+### Example Requests
+
+Create a new event:
+
+```bash
+curl -X POST http://localhost:5000/events \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Hackathon"}'
+```
+
+Example response:
+
+```json
+{
+  "id": 3,
+  "title": "Hackathon"
+}
+```
+
+Update an event:
+
+```bash
+curl -X PATCH http://localhost:5000/events/1 \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Hackathon 2025"}'
+```
+
+Example response:
+
+```json
+{
+  "id": 1,
+  "title": "Hackathon 2025"
+}
+```
+
+Delete an event:
+
+```bash
+curl -X DELETE http://localhost:5000/events/2
+```
+
+Successful deletes return `204 No Content`.
+
+Validation errors return `400 Bad Request`, and missing events return `404 Not Found` with a JSON error message.
+
 ## Setup Instructions
 
 ### Fork and Clone the Repository
